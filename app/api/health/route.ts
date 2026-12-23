@@ -5,8 +5,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    await prisma.$queryRaw`SELECT 1`;
-    return NextResponse.json({ ok: true });
+    const productCount = await prisma.product.count();
+    return NextResponse.json({ ok: true, products: productCount });
   } catch {
     return NextResponse.json({ ok: false }, { status: 500 });
   }
